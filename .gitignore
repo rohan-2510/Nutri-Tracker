@@ -5,6 +5,10 @@
 /tmp
 /out-tsc
 
+# Angular local caches
+/.angular/
+/.dist/
+
 # dependencies
 /node_modules
 
