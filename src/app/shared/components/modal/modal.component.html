@@ -1,0 +1,9 @@
+<div *ngIf="showModal" class="fixed inset-0 z-50 flex items-center justify-center">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black bg-opacity-60" (click)="closeModal()"></div>
+
+  <!-- Modal Content -->
+  <div class="relative z-10">
+    <ng-template #modalContent></ng-template>
+  </div>
+</div>

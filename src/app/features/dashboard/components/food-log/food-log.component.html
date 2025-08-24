@@ -1,0 +1,48 @@
+<div class="bg-white p-6 rounded-lg shadow-md">
+  <h3 class="text-xl font-semibold text-gray-700 mb-4">Today's Log</h3>
+  
+  <!-- Calorie Summary -->
+  <div class="mb-6 text-center">
+    <p class="text-3xl font-bold text-green-600">{{ totalCalories }}</p>
+    <p class="text-md text-gray-500">Total Calories Consumed</p>
+    <p class="mt-2 text-sm text-gray-500">
+      <span class="font-medium">Protein:</span> {{ totalProtein | number:'1.0-0' }} g
+      <span class="mx-2">•</span>
+      <span class="font-medium">Carbs:</span> {{ totalCarbs | number:'1.0-0' }} g
+      <span class="mx-2">•</span>
+      <span class="font-medium">Fat:</span> {{ totalFat | number:'1.0-0' }} g
+    </p>
+  </div>
+
+  <!-- Logged Items List -->
+  <div *ngIf="log && log.length > 0; else noItemsLogged">
+    <ul class="space-y-3">
+      <li *ngFor="let item of log" class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+        <div>
+          <p class="font-semibold text-gray-800">{{ item.name }}</p>
+          <p class="text-sm text-gray-500">{{ item.calories }} kcal &times; {{ item.quantity }}</p>
+          <p class="text-xs text-gray-400 mt-1">
+            <span>Protein: {{ (item.protein) * item.quantity | number:'1.0-0' }} g</span>
+            <span class="mx-2">•</span>
+            <span>Carbs: {{ (item.carbs) * item.quantity | number:'1.0-0' }} g</span>
+            <span class="mx-2">•</span>
+            <span>Fat: {{ (item.fat) * item.quantity | number:'1.0-0' }} g</span>
+          </p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <p class="font-semibold text-gray-900">{{ (item.calories * item.quantity) | number:'1.0-0' }} kcal</p>
+          <button (click)="onEdit(item)" class="text-sm font-medium text-blue-600 hover:text-blue-800">Edit</button>
+          <button (click)="onDelete(item)" class="text-sm font-medium text-red-600 hover:text-red-800">Delete</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Placeholder for no items -->
+  <ng-template #noItemsLogged>
+    <div class="text-center py-4">
+      <p class="text-gray-500">You haven't logged any food today.</p>
+      <p class="text-sm text-gray-400">Use the search above to add items to your log.</p>
+    </div>
+  </ng-template>
+</div>

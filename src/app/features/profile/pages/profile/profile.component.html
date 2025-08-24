@@ -1,0 +1,92 @@
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-md">
+    <div class="max-w-4xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Your Profile</h1>
+      <div>
+        <!-- **** NEW: Back to Dashboard Button **** -->
+        <a routerLink="/" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:bg-indigo-900 dark:text-indigo-300 dark:hover:bg-indigo-800 mr-3">
+          Back to Dashboard
+        </a>
+        <button (click)="authService.logout()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Age -->
+          <div>
+            <label for="age" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Age</label>
+            <input type="number" id="age" formControlName="age" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+          </div>
+
+          <!-- Gender -->
+          <div>
+            <label for="gender" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
+            <select id="gender" formControlName="gender" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+              <option [ngValue]="null" disabled>Select...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Height -->
+          <div>
+            <label for="height" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Height (cm)</label>
+            <input type="number" id="height" formControlName="height" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+          </div>
+
+          <!-- Weight -->
+          <div>
+            <label for="weight" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Weight (kg)</label>
+            <input type="number" id="weight" formControlName="weight" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+          </div>
+
+          <!-- Activity Level -->
+          <div class="md:col-span-2">
+            <label for="activityLevel" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Activity Level</label>
+            <select id="activityLevel" formControlName="activityLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+              <option [ngValue]="null" disabled>Select...</option>
+              <option value="sedentary">Sedentary (little or no exercise)</option>
+              <option value="light">Lightly active (light exercise/sports 1-3 days/week)</option>
+              <option value="moderate">Moderately active (moderate exercise/sports 3-5 days/week)</option>
+              <option value="active">Very active (hard exercise/sports 6-7 days a week)</option>
+              <option value="very-active">Extra active (very hard exercise/physical job)</option>
+            </select>
+          </div>
+
+          <!-- Goal -->
+          <div class="md:col-span-2">
+            <label for="goal" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Goal</label>
+            <select id="goal" formControlName="goal" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-black-700 dark:border-gray-600">
+              <option [ngValue]="null" disabled>Select...</option>
+              <option value="lose">Lose Weight</option>
+              <option value="maintain">Maintain Weight</option>
+              <option value="gain">Gain Weight</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-8 text-right">
+          <button type="submit" [disabled]="profileForm.invalid" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+            Save Profile
+          </button>
+        </div>
+      </form>
+
+      <!-- Calculated Goal Display -->
+      <div *ngIf="dailyCalorieGoal" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+        <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">Your Estimated Daily Calorie Goal:</h3>
+        <p class="mt-2 text-2xl font-bold text-indigo-600 dark:text-indigo-400">{{ dailyCalorieGoal | number:'1.0-0' }} kcal</p>
+      </div>
+    </div>
+  </main>
+</div>

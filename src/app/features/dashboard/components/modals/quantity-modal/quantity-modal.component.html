@@ -1,0 +1,27 @@
+<div class="p-6 bg-white rounded-lg shadow-xl max-w-sm w-full">
+  <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ isEdit ? 'Edit' : 'Log' }} Food: {{ food.name }}</h3>
+  <p class="text-sm text-gray-500 mb-4">Serving: {{ food.servingSize }}</p>
+
+  <div class="mb-4">
+    <label for="quantity" class="block text-sm font-medium text-gray-700">Quantity</label>
+    <input 
+      type="number" 
+      id="quantity" 
+      [formControl]="quantityControl"
+      class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+      placeholder="e.g., 1.5">
+    <div *ngIf="quantityControl.invalid && (quantityControl.dirty || quantityControl.touched)" class="text-red-600 text-sm mt-1">
+      <p *ngIf="quantityControl.errors?.['required']">Quantity is required.</p>
+      <p *ngIf="quantityControl.errors?.['min']">Quantity must be greater than 0.</p>
+    </div>
+  </div>
+
+  <div class="flex justify-end space-x-3">
+    <button (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+      Cancel
+    </button>
+    <button (click)="saveChanges()" [disabled]="quantityControl.invalid" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+      {{ isEdit ? 'Update' : 'Log Food' }}
+    </button>
+  </div>
+</div>

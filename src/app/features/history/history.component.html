@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md">
+      <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Calorie History</h1>
+        <a routerLink="/" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:bg-indigo-900 dark:text-indigo-300 dark:hover:bg-indigo-800">
+          Back to Dashboard
+        </a>
+      </div>
+    </header>
+  
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
+      <div *ngIf="logHistory$ | async as history; else loading">
+        <div *ngIf="history.length > 0; else noHistory" class="bg-white dark:bg-gray-800 shadow rounded-lg">
+          <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+            <li *ngFor="let day of history">
+              <div (click)="viewDateDetails(day.date)" class="px-4 py-4 sm:px-6 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
+                <div class="flex items-center justify-between">
+                  <p class="text-lg font-medium text-indigo-600 dark:text-indigo-400 truncate">{{ day.date | date:'fullDate' }}</p>
+                  <div class="ml-2 flex-shrink-0 flex gap-2 items-center">
+                    <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                      {{ day.totalCalories | number:'1.0-0' }} kcal
+                    </p>
+                    <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                      P {{ day.totalProtein | number:'1.0-0' }} g
+                    </p>
+                    <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                      C {{ day.totalCarbs | number:'1.0-0' }} g
+                    </p>
+                    <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200">
+                      F {{ day.totalFat | number:'1.0-0' }} g
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed view for the selected date -->
+              <div *ngIf="selectedDate === day.date" class="px-4 py-5 sm:p-6 border-t border-gray-200 dark:border-gray-700">
+                <h3 class="text-base font-semibold text-gray-800 dark:text-gray-200 mb-3">Details for {{ day.date | date:'longDate' }}</h3>
+                <ul *ngIf="selectedDateLog$ | async as detailedLog" class="divide-y divide-gray-200 dark:divide-gray-600">
+                  <li *ngFor="let item of detailedLog" class="py-3 flex justify-between items-center">
+                    <div>
+                      <p class="font-medium text-gray-900 dark:text-gray-100">{{ item.name }}</p>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">{{ item.calories | number:'1.0-0' }} kcal x {{ item.quantity }}</p>
+                      <p class="text-xs text-gray-400 mt-1">
+                        <span>Protein: {{ (item.protein) * item.quantity | number:'1.0-0' }} g</span>
+                        <span class="mx-2">•</span>
+                        <span>Carbs: {{ (item.carbs) * item.quantity | number:'1.0-0' }} g</span>
+                        <span class="mx-2">•</span>
+                        <span>Fat: {{ (item.fat) * item.quantity | number:'1.0-0' }} g</span>
+                      </p>
+                    </div>
+                    <p class="font-semibold text-gray-800 dark:text-gray-200">{{ (item.calories * item.quantity) | number:'1.0-0' }} kcal</p>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+  
+        <ng-template #noHistory>
+          <div class="text-center py-12">
+            <p class="text-lg text-gray-500">You haven't logged any food yet.</p>
+            <p class="mt-2 text-sm text-gray-400">Start by adding some items on the dashboard!</p>
+          </div>
+        </ng-template>
+      </div>
+  
+      <ng-template #loading>
+        <p>Loading history...</p>
+      </ng-template>
+    </main>
+  </div>
+  
