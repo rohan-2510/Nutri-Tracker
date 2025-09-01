@@ -1,10 +1,8 @@
 <div class="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-  <!-- Header -->
   <header class="bg-white dark:bg-gray-800 shadow-md">
     <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
       <h1 class="text-2xl font-bold">Dashboard</h1>
       <div>
-        <!-- **** NEW: History Page Link **** -->
         <a routerLink="/history" class="text-indigo-600 dark:text-indigo-400 hover:underline mr-4">History</a>
         <a routerLink="/profile" class="text-indigo-600 dark:text-indigo-400 hover:underline mr-4">Profile</a>
         <button (click)="authService.logout()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
@@ -14,13 +12,10 @@
     </div>
   </header>
 
-  <!-- The rest of your dashboard HTML remains the same... -->
   <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
     <ng-container *ngIf="userProfile$ | async as profile; else loading">
       <div *ngIf="profile; else noProfile">
-        <!-- Grid layout for summary cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <!-- Calorie Goal Summary -->
           <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <h2 class="text-xl font-semibold mb-4">Today's Goal</h2>
             <div *ngIf="dailyCalorieGoal$ | async as goal; else loadingGoal" class="text-center">

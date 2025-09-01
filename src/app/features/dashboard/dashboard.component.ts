@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms'; // Import FormBuilder, etc.
+import { FormBuilder, FormGroup, Validators } from '@angular/forms'; 
 import { AuthService } from 'src/app/core/services/auth.service';
 import { ProfileService, UserProfile } from 'src/app/core/services/profile.service';
 import { CalorieService } from 'src/app/core/services/calorie.service';
@@ -16,8 +16,7 @@ export class DashboardComponent implements OnInit {
   userProfile$: Observable<UserProfile | null> = this.profileService.userProfile$;
   dailyCalorieGoal$: Observable<number | null>;
   todaysLog$!: Observable<LoggedFood[]>;
-  
-  // **** NEW: Form group for manual entry ****
+ 
   manualLogForm!: FormGroup;
 
   constructor(
@@ -25,7 +24,7 @@ export class DashboardComponent implements OnInit {
     private profileService: ProfileService,
     private calorieService: CalorieService,
     private foodLogService: FoodLogService,
-    private fb: FormBuilder // Inject FormBuilder
+    private fb: FormBuilder
   ) {
     this.dailyCalorieGoal$ = this.userProfile$.pipe(
       map(profile => {
@@ -45,18 +44,15 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.todaysLog$ = this.foodLogService.getFoodLogForDate(new Date().toISOString().split('T')[0]);
 
-    // **** NEW: Initialize the manual entry form ****
     this.manualLogForm = this.fb.group({
       name: ['', Validators.required],
       calories: [null, [Validators.required, Validators.min(0)]],
-      // Additive optional macro fields for Quick Add
       protein: [null, [Validators.min(0)]],
       carbs: [null, [Validators.min(0)]],
       fat: [null, [Validators.min(0)]]
     });
   }
 
-  // **** NEW: Method to handle form submission ****
   onManualLogSubmit(): void {
     if (this.manualLogForm.invalid) {
       return;
@@ -80,7 +76,7 @@ export class DashboardComponent implements OnInit {
     savePromise
       .then(() => {
         console.log('Manual entry saved!');
-        this.manualLogForm.reset(); // Clear the form after submission
+        this.manualLogForm.reset();
       })
       .catch(error => {
         console.error('Error saving manual entry:', error);
